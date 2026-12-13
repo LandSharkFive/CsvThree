@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CsvThree/CsvThree.csproj" />
+  <Project Path="UnitTestOne/UnitTestOne.csproj" Id="325551e3-c6de-4aee-a9d3-bcdaba8b8b4c" />
+</Solution>
