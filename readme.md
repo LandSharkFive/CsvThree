@@ -1,13 +1,13 @@
 # CsvThree
 
-**CsvThree** is a lightweight C# (.NET 10.0) library and console application for performing strongly-typed CRUD (Create, Read, Update, Delete) and LINQ-style queries directly on CSV files. It provides atomic file writes, ID-based merging/upserting and clean Active Record-style static helpers for domain models.
+**CsvThree** is a lightweight C# (.NET 10.0) library and console application for performing strongly-typed CRUD (Create, Read, Update, Delete) and LINQ-style queries directly on CSV files. It provides atomic file writes, ID-based merging and clean Active Record-style static helpers for domain models.
 
 ## Features
 
 - **Generic CSV Storage Engine (`CsvStore<T>`):** Handles file I/O and UTF-8 encoding.
 - **Atomic File Writes:** All write operations (`Save`, `DeleteById`, `UpsertById`, `MergeById`) stream changes to a temporary file first before atomically replacing the target file via `File.Move`, preventing file corruption.
 - **ID-Based Operations:** Supports targeted row deletions (`DeleteById`), in-place updates and appends (`UpsertById`), and combined sync operations (`MergeById`).
-- **Lazy Streaming Queries:** Query large CSV files with low memory overhead using `Where`, `FirstOrDefault`, and `Any` without loading the entire dataset into memory.
+- **Streaming Queries:** Query large CSV files with a low memory footprint using `Where`, `FirstOrDefault`, and `Any` without loading the entire dataset into memory.
 
 ## Usage Examples
 
@@ -31,7 +31,7 @@ Student.Save(path, students);
 // 2. Load records from disk.
 List<Student> loaded = Student.Load(path);
 
-// 3. Batch Delete and Upsert (Merge).
+// 3. Batch Delete and Merge.
 var deletedIds = new[] { 3 };
 var upserts = new Dictionary<int, Student>
 {
@@ -52,7 +52,7 @@ List<Student> localStudents = Student.Where("students.csv", s => s.Phone.StartsW
 // Find a product by code.
 Product? item = Product.FirstOrDefault("products.csv", p => p.Code == "WIDGET-01");
 
-// Are any parts over $100?
+// Any parts that cost over $100?
 bool hasExpensiveParts = Part.Any("parts.csv", p => p.Price > 100m);
 ```
 
